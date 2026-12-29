@@ -15,6 +15,17 @@ API 공급자 견적을 비교하는 구매 에이전트입니다. 기획과 설
 
 [추천 검증 테스트](https://github.com/kimtaeoug/AI-Agentic-Hackathon/blob/74055f5a92d20fd47c662a23aa33c440d8e8d898/apps/web/lib/recommender.test.ts) · [주문과 재시도 테스트](https://github.com/kimtaeoug/AI-Agentic-Hackathon/blob/74055f5a92d20fd47c662a23aa33c440d8e8d898/apps/web/lib/procurement.test.ts) · [3분 시연 영상 파일](https://github.com/kimtaeoug/AI-Agentic-Hackathon/blob/74055f5a92d20fd47c662a23aa33c440d8e8d898/submission/CloudSpend-Agent-3min-KO-FINAL.mp4) · [발표 자료](https://github.com/kimtaeoug/AI-Agentic-Hackathon/blob/74055f5a92d20fd47c662a23aa33c440d8e8d898/submission/CloudSpend-Agent-Hackathon-KO-DEVNET-FINAL.pdf)
 
+### 한도를 넘긴 추천을 거절한 다음에는?
+
+가장 빠른 견적이 5센트인데 한도는 3센트라면 승인을 멈춥니다. 3센트짜리 견적이 700ms 더 걸려도 기한을 지킨다면, 그 차이를 보여 주고 다시 선택할 때까지 기다립니다.
+
+해커톤 이후 Codex로 만든 별도 오프라인 예제에서 다음 두 가지를 확인했습니다.
+
+- **견적 80건** · 대안이 남은 30건은 재선택을 안내하고, 우선순위가 모호한 10건은 먼저 질문했습니다. 한도를 넘긴 승인은 없었습니다.
+- **동시 요청 12건** · SQLite에 같은 주문을 동시에 기록하는 실험을 10회 반복했습니다. 매번 주문 1건만 생성됐고, 새 프로세스에서도 대기 상태를 확인했습니다.
+
+가상 입력과 규칙으로 확인한 결과입니다. Gemini의 추천 정확도와 실제 결제 성공률은 측정하지 않았습니다.
+
 ## 구현과 리뷰가 같은 실수를 했을 때
 
 Claude와 Codex에 구현과 리뷰를 나눠 맡겼는데 둘 다 구버전 요구사항을 읽었습니다. 이후 두 도구가 참조한 파일의 경로와 해시를 기록했습니다. 원문을 바꿨을 때 양쪽에서 변경 사항을 읽는지 확인하고, 실제 동작은 업무 규칙에 따라 따로 테스트했습니다.
