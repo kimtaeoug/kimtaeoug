@@ -1,35 +1,32 @@
 # 김태욱 · AI Native Product Engineer
 
-Flutter 앱과 웹 서비스를 만들고, 서버 설계부터 배포까지 담당해 왔습니다. Claude와 Codex에 구현과 리뷰를 나눠 맡기고, 제가 정한 업무 규칙대로 동작하는지 테스트합니다.
+Flutter 앱과 웹 서비스를 기획하고 서버 구현부터 배포까지 직접 해 왔습니다. 앱 마켓에서는 휴대폰 인증을 시작하면 작성 중인 신청서가 저장되지 않는 원인을 찾아 임시 저장과 최종 제출의 검증 규칙을 나눴습니다.
 
-한번은 구현과 리뷰가 모두 같은 구버전 요구사항을 참고하고 있었습니다. 이후 두 도구가 읽은 파일의 경로와 해시를 기록하고, 원문을 바꿨을 때 변경 사항이 양쪽에 반영되는지 확인했습니다.
+## [CloudSpend Agent](https://github.com/kimtaeoug/AI-Agentic-Hackathon) · 추천은 모델이, 결제 승인은 서버가
 
-## 공개 프로젝트
+API 공급자 견적을 비교하는 구매 에이전트입니다. 기획과 설계부터 구현, 테스트, 시연까지 주도했고 Claude와 함께 코드를 작성했습니다.
 
-### [CloudSpend Agent](https://github.com/kimtaeoug/AI-Agentic-Hackathon) · 모델의 제안과 결제 권한 분리
+| 서버가 확인한 조건 | 실행 결과 | 근거 |
+| --- | --- | --- |
+| Gemini 추천 0.05달러, 건별 한도 0.04달러 | 결제 호출 전 차단 | [차단 화면](https://github.com/kimtaeoug/AI-Agentic-Hackathon/blob/74055f5a92d20fd47c662a23aa33c440d8e8d898/submission/CloudSpend-Agent-Policy-Blocked-Evidence.png) |
+| 별도 Devnet 시연에서 정책 통과 | 고정 금액 0.001 SOL 전송 후 영수증 확인 | [성공 화면](https://github.com/kimtaeoug/AI-Agentic-Hackathon/blob/74055f5a92d20fd47c662a23aa33c440d8e8d898/submission/CloudSpend-Agent-Devnet-Evidence.png) · [실행 기록](https://github.com/kimtaeoug/AI-Agentic-Hackathon/blob/74055f5a92d20fd47c662a23aa33c440d8e8d898/submission/DEVNET_PAYMENT_PROOF.md) |
 
-API 공급자의 견적을 비교하는 구매 에이전트입니다. Gemini는 후보별 장단점과 선택 이유를 반환합니다. 서버는 응답 형식과 견적 누락 여부를 확인하고, 지출 정책을 통과한 주문만 결제 단계로 보냅니다.
+서버에서 응답 형식과 견적 누락, 허용 공급자, 건별 한도와 잔여 예산을 확인합니다. 주문을 메모리에 저장하는 MVP라 서버를 재시작하면 중복 검사 기록이 사라집니다.
 
-**확인할 장면**　모델이 공급자를 골라도 정책을 벗어난 요청은 차단됩니다. 아래 샌드박스 기록은 실자금을 쓰지 않은 결제 흐름 검증입니다.
+[추천 검증 테스트](https://github.com/kimtaeoug/AI-Agentic-Hackathon/blob/74055f5a92d20fd47c662a23aa33c440d8e8d898/apps/web/lib/recommender.test.ts) · [주문과 재시도 테스트](https://github.com/kimtaeoug/AI-Agentic-Hackathon/blob/74055f5a92d20fd47c662a23aa33c440d8e8d898/apps/web/lib/procurement.test.ts) · [3분 시연 영상 파일](https://github.com/kimtaeoug/AI-Agentic-Hackathon/blob/74055f5a92d20fd47c662a23aa33c440d8e8d898/submission/CloudSpend-Agent-3min-KO-FINAL.mp4) · [발표 자료](https://github.com/kimtaeoug/AI-Agentic-Hackathon/blob/74055f5a92d20fd47c662a23aa33c440d8e8d898/submission/CloudSpend-Agent-Hackathon-KO-DEVNET-FINAL.pdf)
 
-[3분 시연 영상 파일](https://github.com/kimtaeoug/AI-Agentic-Hackathon/blob/main/submission/CloudSpend-Agent-3min-KO-FINAL.mp4) · [설계 자료 PDF](https://github.com/kimtaeoug/AI-Agentic-Hackathon/blob/main/submission/CloudSpend-Agent-Hackathon-KO-DEVNET-FINAL.pdf) · [샌드박스 검증 기록](https://github.com/kimtaeoug/AI-Agentic-Hackathon/blob/main/submission/PAY_SANDBOX_VERIFICATION.md)
+## 구현과 리뷰가 같은 실수를 했을 때
 
-### [AI Skills](https://github.com/kimtaeoug/ai_skills) · 저장소에서 개발 규칙 찾기
+Claude와 Codex에 구현과 리뷰를 나눠 맡겼는데 둘 다 구버전 요구사항을 읽었습니다. 이후 두 도구가 참조한 파일의 경로와 해시를 기록했습니다. 원문을 바꿨을 때 양쪽에서 변경 사항을 읽는지 확인하고, 실제 동작은 업무 규칙에 따라 따로 테스트했습니다.
 
-기존 프로젝트에 AI를 투입할 때 어떤 규칙을 따르게 할지 정리하는 네 가지 스킬입니다. 코드 구조, 커밋 이력, 패키지 관리 방식, 코드 스타일을 분석합니다.
-
-각 규칙에 파일 위치나 커밋 해시를 붙입니다. 확인할 이력이 부족하면 규칙을 추측하지 않고 근거 부족으로 표시합니다.
-
-[분석 기준과 출력 형식](https://github.com/kimtaeoug/ai_skills/blob/main/repo-convention-extractor/SKILL.md) · [사용 방법](https://github.com/kimtaeoug/ai_skills#readme)
+[AI Skills](https://github.com/kimtaeoug/ai_skills)에는 기존 코드와 커밋에서 개발 규칙을 찾는 스킬을 정리했습니다. 규칙마다 근거 파일이나 커밋을 남기고, 이력이 부족하면 판단을 보류합니다. [규칙 추출 기준](https://github.com/kimtaeoug/ai_skills/blob/main/repo-convention-extractor/SKILL.md) · 이 저장소의 den363은 제가 사용한 커밋 이름입니다.
 
 ## 제품 개발 경험
 
-| 제품 | 직접 설계하고 확인한 부분 |
-| --- | --- |
-| 앱 마켓 | 입점 신청서의 임시 저장과 최종 제출 API를 분리하고 개인과 기업의 필수 항목을 각각 검증했습니다. |
-| 사내 HR 플랫폼 | 직책에 따른 조회 범위와 관리 권한을 분리했습니다. 같은 계정으로 다른 조직의 기록에 접근할 수 없는지 확인했습니다. |
-| Flutter 앱 | [Tunegem](https://github.com/kimtaeoug/tunegem)에서 영상 처리와 홈 화면 운영을, [DepRx / Sham](https://github.com/kimtaeoug/DepRxProject)에서 임상 앱의 공통 구조와 기능 분리를 다뤘습니다. |
+- **사내 HR**　직책에 따른 조회 범위와 관리 권한을 분리하고 다른 조직의 기록을 변경할 수 없는지 확인했습니다.
+- **[Tunegem](https://github.com/kimtaeoug/tunegem)**　영상 처리와 홈 화면 운영 기능을 개발했습니다.
+- **[DepRx / Sham](https://github.com/kimtaeoug/DepRxProject)**　두 임상 앱의 공통 구조와 앱별 기능을 분리했습니다.
 
-**주요 기술**　Flutter · Dart · TypeScript · Next.js · NestJS · PostgreSQL · Playwright
+Flutter · Dart · TypeScript · Next.js · NestJS · PostgreSQL · Playwright
 
-**연락처**　[312tkdldjs@gmail.com](mailto:312tkdldjs@gmail.com)
+[tkdldjs312@naver.com](mailto:tkdldjs312@naver.com)
